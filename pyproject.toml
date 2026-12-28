@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-led"
+version = "0.1.0"
+description = "LED and button controller with an automated pytest suite"
+requires-python = ">=3.10"
+dependencies = ["gpiozero>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
