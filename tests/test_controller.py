@@ -28,4 +28,23 @@ def test_mode_after_presses(presses, expected_mode):
 
     assert controller.mode is expected_mode
 
+# Each row is one test: (seconds between two presses, mode expected afterwards).
+@pytest.mark.parametrize(
+    "gap, expected_mode",
+    [
+        (0.049, Mode.ON),  # just below the limit
+        (0.05, Mode.BLINK),  # exactly at the limit
+        (0.051, Mode.BLINK),  # just above the limit
+    ],
+)
+def test_second_press_near_debounce_limit(gap, expected_mode):
+    """A second press counts only if at least 0.05 s have passed."""
+    clock = FakeClock()
+    controller = LedController(debounce_seconds=0.05, clock=clock.now)
+
+    controller.handle_press()
+    clock.advance(gap)
+    controller.handle_press()
+
+    assert controller.mode is expected_mode
     
