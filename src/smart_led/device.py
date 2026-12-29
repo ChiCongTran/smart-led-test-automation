@@ -11,6 +11,7 @@ class SmartLed:
         self._controller = LedController()
         self._led = LED(led_pin)
         self._button = Button(button_pin)
+        # No () here: gpiozero calls _on_press later, on every press.
         self._button.when_pressed = self._on_press
 
     @property

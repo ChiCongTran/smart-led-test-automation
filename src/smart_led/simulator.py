@@ -10,6 +10,7 @@ class Simulator:
 
     def __init__(self, led_pin, button_pin):
         """Create simulated pins and a SmartLed that uses them."""
+        # Must come before SmartLed, or gpiozero looks for real pins.
         Device.pin_factory = MockFactory()
         self.smart_led = SmartLed(led_pin, button_pin)
         self._led_pin = Device.pin_factory.pin(led_pin)

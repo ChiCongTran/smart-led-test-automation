@@ -1,0 +1,1 @@
+"""Smart LED: an LED controlled by one button, testable without hardware."""
