@@ -1,14 +1,15 @@
 """Connects the mode logic to a real or simulated LED and button."""
 
+import time
 from gpiozero import Button, LED
 from smart_led.controller import Mode, LedController
 
 class SmartLed:
     """An LED whose mode changes each time the button is pressed."""
 
-    def __init__(self, led_pin, button_pin):
+    def __init__(self, led_pin, button_pin, clock=time.monotonic):
         """Set up the LED and button on the given GPIO pin numbers."""
-        self._controller = LedController()
+        self._controller = LedController(clock=clock)
         self._led = LED(led_pin)
         self._button = Button(button_pin)
         # No () here: gpiozero calls _on_press later, on every press.
